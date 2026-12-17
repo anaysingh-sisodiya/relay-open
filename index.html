@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opening Claude</title>
+<style>body{margin:0;background:#fafafa;color:#18181b;font:15px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
+main{max-width:460px;padding:24px;display:grid;gap:12px}h1{font-size:18px;margin:0}p{margin:0;color:#52525b}
+a{display:inline-block;background:#18181b;color:#fafafa;border-radius:7px;padding:8px 14px;text-decoration:none;font-weight:500;justify-self:start}
+@media (prefers-color-scheme:dark){body{background:#18181b;color:#f4f4f5}p{color:#d4d4d8}a{background:#f4f4f5;color:#18181b}}</style></head>
+<body><main>
+<h1>Opening Claude</h1>
+<p id="t">Your browser may ask whether to open the Claude app. Allow it, then press Enter in Claude.</p>
+<a id="go">Open Claude</a>
+</main>
+<script>
+// Only ever builds a claude://code/new link from the text after #; it is not a general redirect.
+const q = decodeURIComponent(location.hash.slice(1));
+const go = document.getElementById("go");
+if (!q) { document.getElementById("t").textContent = "This link carries no prompt."; go.hidden = true; }
+else { go.href = "claude://code/new?q=" + encodeURIComponent(q); location.href = go.href; }
+</script></body></html>
